@@ -1,83 +1,75 @@
 @import 'tailwindcss';
 
+/* Dark mode follows the .dark class that applyTheme() puts on <html>. */
+@custom-variant dark (&:where(.dark, .dark *));
+
 @theme {
-  --animate-pulse-soft: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
-  --animate-fade-in: fadeIn 0.3s ease-in-out;
+  --font-sans:
+    ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --font-mono: ui-monospace, 'SF Mono', SFMono-Regular, 'Cascadia Mono', Menlo, Consolas, monospace;
+  --animate-toast-in: toast-in 160ms ease-out;
 
-  @keyframes fadeIn {
-    0% {
+  @keyframes toast-in {
+    from {
       opacity: 0;
-      transform: translateY(4px);
+      transform: translateY(6px);
     }
-    100% {
+    to {
       opacity: 1;
-      transform: translateY(0);
+      transform: none;
     }
   }
 }
 
-/*
-  The default border color has changed to `currentcolor` in Tailwind CSS v4,
-  so we've added these compatibility styles to make sure everything still
-  looks the same as it did with Tailwind CSS v3.
-
-  If we ever want to remove these styles, we need to add an explicit border
-  color utility to any element that depends on these defaults.
-*/
 @layer base {
-  *,
-  ::after,
-  ::before,
-  ::backdrop,
-  ::file-selector-button {
-    border-color: var(--color-gray-200, currentcolor);
+  html {
+    color-scheme: light;
   }
-}
-
-@utility color-card {
-  @apply bg-white rounded-lg shadow-xs border border-gray-200 p-4 transition-all duration-200 hover:shadow-md;
-}
-
-@utility color-value {
-  @apply font-mono text-sm bg-gray-50 px-3 py-2 rounded-sm border cursor-pointer transition-colors hover:bg-gray-100;
-}
-
-@utility tab-button {
-  @apply px-4 py-2 text-sm font-medium transition-colors duration-200 border-b-2;
-}
-
-@utility tab-active {
-  @apply text-blue-600 border-blue-600;
-}
-
-@utility tab-inactive {
-  @apply text-gray-500 border-transparent hover:text-gray-700;
-}
-
-@layer utilities {
-  :root {
-    font-family:
-      'Segoe UI',
-      system-ui,
-      -apple-system,
-      BlinkMacSystemFont,
-      'Roboto',
-      'Oxygen',
-      'Ubuntu',
-      'Cantarell',
-      sans-serif;
+  html.dark {
+    color-scheme: dark;
   }
-
   body {
     margin: 0;
-    min-width: 320px;
-    width: fit-content;
-    height: fit-content;
-    overflow-x: hidden;
+    width: 360px;
+    height: 560px;
+    overflow: hidden;
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
   }
+  :focus-visible {
+    outline: 2px solid var(--color-blue-500);
+    outline-offset: 2px;
+  }
+  button:not(:disabled) {
+    cursor: pointer;
+  }
+}
 
-  #app {
-    width: 100%;
-    height: 100%;
+@utility card {
+  @apply rounded-xl border border-gray-200 bg-white p-3 dark:border-gray-700 dark:bg-gray-800;
+}
+
+@utility field {
+  @apply w-full rounded-md border border-gray-300 bg-white px-2.5 py-1.5 text-sm text-gray-900 placeholder:text-gray-500 aria-[invalid=true]:border-red-600 dark:border-gray-600 dark:bg-gray-900 dark:text-gray-100 dark:placeholder:text-gray-400;
+}
+
+@utility btn {
+  @apply inline-flex items-center justify-center gap-2 rounded-lg border border-gray-300 bg-white px-3 py-1.5 text-sm font-medium text-gray-800 hover:bg-gray-50 dark:border-gray-600 dark:bg-gray-800 dark:text-gray-100 dark:hover:bg-gray-700;
+}
+
+@utility btn-primary {
+  @apply inline-flex w-full items-center justify-center gap-2 rounded-lg bg-gray-900 px-4 py-2.5 text-sm font-semibold text-white hover:bg-gray-700 disabled:cursor-wait disabled:opacity-60 dark:bg-white dark:text-gray-900 dark:hover:bg-gray-200;
+}
+
+@utility icon-btn {
+  @apply inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-md text-gray-500 hover:bg-gray-100 hover:text-gray-900 dark:text-gray-400 dark:hover:bg-gray-700 dark:hover:text-gray-100;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
   }
 }
