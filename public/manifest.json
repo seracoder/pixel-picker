@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Pixel Picker",
-  "version": "2026.12.3",
+  "version": "2026.12.5",
   "description": "Pick any color on your screen, build matching palettes, check text contrast and see which colors a page uses.",
   "minimum_chrome_version": "110",
   "icons": {
