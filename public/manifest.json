@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Pixel Picker",
-  "version": "2026.12.5",
+  "version": "2026.12.6",
   "description": "Pick any color on your screen, build matching palettes, check text contrast and see which colors a page uses.",
   "minimum_chrome_version": "110",
   "icons": {
@@ -25,7 +25,7 @@
   "commands": {
     "pick-color": {
       "suggested_key": {
-        "default": "Alt+Shift+P"
+        "default": "Ctrl+Shift+Y"
       },
       "description": "Pick a color from the page"
     },

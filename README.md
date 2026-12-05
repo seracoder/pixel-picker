@@ -1,7 +1,7 @@
 # Pixel Picker
 
 A Chrome extension for picking, converting and comparing colors. Click the toolbar icon (or press
-`Alt+Shift+P`), pick any pixel on screen, and copy it in the CSS color format you need.
+`Ctrl+Shift+Y`), pick any pixel on screen, and copy it in the CSS color format you need.
 
 Built with Svelte 5, TypeScript, Vite 8 and Tailwind CSS 4. Manifest V3.
 

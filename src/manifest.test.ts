@@ -40,7 +40,7 @@ describe('manifest.json', () => {
   })
 
   it('declares the pick shortcut and a module service worker', () => {
-    expect(manifest.commands['pick-color'].suggested_key.default).toBe('Alt+Shift+P')
+    expect(manifest.commands['pick-color'].suggested_key.default).toBe('Ctrl+Shift+Y')
     expect(manifest.background).toEqual({ service_worker: 'background.js', type: 'module' })
   })
 })

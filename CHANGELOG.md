@@ -1,5 +1,13 @@
 # Changelog
 
+## 2026.12.6
+
+### Changed
+
+- The default keyboard shortcut is now `Ctrl+Shift+Y` (was `Alt+Shift+P`), which the Windows
+  screenshot tool grabs on some systems before Chrome can see it. If your shortcut doesn't
+  follow, set it yourself at `chrome://extensions/shortcuts`.
+
 ## 2026.12.5
 
 ### Fixed
