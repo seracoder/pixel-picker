@@ -1,5 +1,5 @@
+import { installPickRelay, openEyeDropperInMain } from '../page/picker'
 import { recordPick } from './storage'
-import { pickFromPage } from '../page/picker'
 import { extractPagePalette, type PagePaletteResult } from '../page/palette'
 import type { PickResult } from './messages'
 
@@ -36,16 +36,19 @@ async function pickInPopup(): Promise<PickOutcome> {
 /**
  * Starts the eyedropper. It runs inside the page when it can (so the popup closing doesn't
  * matter and the call carries the user's click as a gesture) and falls back to the popup.
- * When it succeeds in the page, the service worker has already saved the color.
+ * When it succeeds in the page, the relay has already handed the color to the service
+ * worker, which saved it — the relay survives the popup closing.
  */
 export async function pickColor(): Promise<PickOutcome> {
   if (hasScripting()) {
     try {
       const tabId = await getActiveTabId()
       if (tabId !== undefined) {
+        await chrome.scripting.executeScript({ target: { tabId }, func: installPickRelay })
         const [injection] = await chrome.scripting.executeScript({
           target: { tabId },
-          func: pickFromPage,
+          world: 'MAIN',
+          func: openEyeDropperInMain,
         })
         const result = injection?.result as PickResult | undefined
         if (result?.status === 'picked') return { status: 'picked', hex: result.hex, via: 'page' }

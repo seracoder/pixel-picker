@@ -12,7 +12,7 @@ export interface PagePaletteResult {
  * Collects the colors a page actually uses, ranked by how prominent they are.
  *
  * Injected with `chrome.scripting.executeScript({ func: extractPagePalette })`, so like
- * pickFromPage it must be fully self-contained.
+ * the injected functions in picker.ts it must be fully self-contained.
  *
  * Scoring: large backgrounds count for more than small ones, text colors count once per
  * element with text, borders and SVG strokes count half. Fully transparent and mostly

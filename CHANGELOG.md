@@ -26,6 +26,9 @@
 
 ### Fixed
 
+- The right-click "Pick color from page" menu item and the keyboard shortcut did nothing on
+  Chrome builds that don't expose the EyeDropper API to content scripts (they only flashed a
+  "!" badge). The eyedropper now runs in the page's main world, where the API always exists.
 - HSL values were copied without the `hsl()` wrapper.
 - `npm run check` reported type errors.
 - Removed the always-on content script (it ran on every page, did nothing, and made Chrome warn

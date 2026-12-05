@@ -3,7 +3,7 @@ import { hexToRgb, rgbToHex } from './lib/color/convert'
 import { readableTextColor } from './lib/color/contrast'
 import type { ColorPickedReply, ExtensionMessage, PickResult } from './lib/messages'
 import { getSettings, recordPick } from './lib/storage'
-import { pickFromPage } from './page/picker'
+import { installPickRelay, openEyeDropperInMain } from './page/picker'
 
 const MENU_ID = 'pick-color'
 
@@ -44,9 +44,13 @@ async function pickOnTab(tabId?: number) {
   try {
     const id = tabId ?? (await chrome.tabs.query({ active: true, lastFocusedWindow: true }))[0]?.id
     if (id === undefined) return
+    // The relay first (it receives the pick), then the eyedropper in the page's MAIN
+    // world — the only world that exposes the EyeDropper constructor (see page/picker.ts).
+    await chrome.scripting.executeScript({ target: { tabId: id }, func: installPickRelay })
     const [injection] = await chrome.scripting.executeScript({
       target: { tabId: id },
-      func: pickFromPage,
+      world: 'MAIN',
+      func: openEyeDropperInMain,
     })
     if ((injection?.result as PickResult | undefined)?.status === 'unsupported') {
       flashBadge('!', '#b91c1c', '#ffffff')
